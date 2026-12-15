@@ -1,0 +1,59 @@
+/* ===========================================================================
+   Form page theme. Every value forms.css reads lives here, scoped to .fs so it
+   never collides with the admin's Tailwind tokens. Change these to rebrand
+   every public form; per-form colours (builder > Design) override the accent.
+   =========================================================================== */
+
+.fs {
+  --page: #f8fafc;
+  --card: #ffffff;
+  --raised: #f1f5f9;
+  --ink: #0f172a;
+  --sec: #334155;
+  --muted: #64748b;
+  --hair: #e2e8f0;
+  --hair2: #cbd5e1;
+  --gold: #6366f1;        /* accent: progress bar, selected states */
+  --goldtext: #4f46e5;    /* accent used on text (darker for contrast) */
+  --btn: #0f172a;         /* primary button */
+  --btn-ink: #ffffff;
+  --bad: #b4443f;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-family: var(--sans);
+  color: var(--ink);
+  background: var(--page);
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-color-scheme: dark) {
+  .fs {
+    --page: #0b1020;
+    --card: #111833;
+    --raised: #141c3a;
+    --ink: #f1f5f9;
+    --sec: #cbd5e1;
+    --muted: #94a3b8;
+    --hair: rgba(255, 255, 255, 0.08);
+    --hair2: rgba(255, 255, 255, 0.16);
+    --gold: #818cf8;
+    --goldtext: #a5b4fc;
+    --btn: #f1f5f9;
+    --btn-ink: #0b1020;
+  }
+}
+
+.fs *, .fs *::before, .fs *::after { box-sizing: border-box; }
+.fs a { color: inherit; }
+
+/* Buttons */
+.fs .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 20px; border-radius: 10px; border: 1px solid var(--hair2); background: var(--card); color: var(--ink); font: 500 15px/1 var(--sans); cursor: pointer; white-space: nowrap; transition: background-color .15s var(--ease), transform .15s var(--ease), filter .15s var(--ease); }
+.fs .btn:hover { background: var(--raised); }
+.fs .btn:active { transform: scale(.98); }
+.fs .btn[disabled] { opacity: .5; cursor: default; }
+.fs .btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.fs .btn--primary { background: var(--btn); color: var(--btn-ink); border-color: var(--btn); }
+.fs .btn--primary:hover { background: var(--btn); filter: brightness(1.08); }
+.fs .btn--lg { height: 48px; padding: 0 24px; }
