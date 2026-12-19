@@ -1678,7 +1678,7 @@ function AnalyticsTab({ form }: { form: Form }) {
                 const maxCount = Math.max(...stats.submissionsOverTime.map((s: any) => s.count), 1)
                 const height = (d.count / maxCount) * 100
                 return (
-                  <div key={d.date} className="flex-1 flex flex-col items-center group relative">
+                  <div key={d.date} className="flex-1 flex flex-col items-center justify-end h-full group relative">
                     <div className="w-full rounded-t" style={{ height: `${Math.max(height, 4)}%`, backgroundColor: "#6366F1" }} />
                     <div className="absolute -top-6 bg-gray-800 text-white text-xs px-1 rounded opacity-0 group-hover:opacity-100 whitespace-nowrap">
                       {d.date}: {d.count}
