@@ -245,6 +245,10 @@ export default function FormRenderer({ form: initialForm }: { form: Form }) {
     }
   }, [currentStep, visibleFields, answers, validateField, getNextFieldIdx])
 
+  // The delayed auto-advance below must run the latest goNext, or it validates and submits answers from before the choice.
+  const goNextRef = useRef(goNext)
+  useEffect(() => { goNextRef.current = goNext }, [goNext])
+
   const goPrev = useCallback(() => {
     if (currentStep > 0) setCurrentStep(currentStep - 1)
   }, [currentStep])
@@ -258,7 +262,7 @@ export default function FormRenderer({ form: initialForm }: { form: Form }) {
     if (isTypeform) {
       const field = visibleFields[currentStep]
       if (field && ["single_select", "yes_no", "rating", "opinion_scale", "nps"].includes(field.type)) {
-        setTimeout(goNext, 400)
+        setTimeout(() => goNextRef.current(), 400)
       }
     }
   }, [isTypeform, currentStep, visibleFields, setAnswer, goNext])
